@@ -48,7 +48,7 @@ public class UserController implements UserApi {
     Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
         .flatMap(this::resolveProfileRequest);
     UserDto createdUser = userService.create(userCreateRequest, profileRequest);
-    log.debug("사용자 생성 완료. userId : {}", createdUser.id());
+    log.debug("사용자 생성 요청 처리 완료. userId : {}", createdUser.id());
     return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(createdUser);
@@ -67,7 +67,7 @@ public class UserController implements UserApi {
     Optional<BinaryContentCreateRequest> profileRequest = Optional.ofNullable(profile)
         .flatMap(this::resolveProfileRequest);
     UserDto updatedUser = userService.update(userId, userUpdateRequest, profileRequest);
-  log.debug("사용자 수정 완료. userId : {}", userId);
+  log.debug("사용자 수정 요청 처리 완료. userId : {}", userId);
     return ResponseEntity
         .status(HttpStatus.OK)
         .body(updatedUser);
@@ -77,7 +77,7 @@ public class UserController implements UserApi {
   @Override
   public ResponseEntity<Void> delete(@PathVariable("userId") UUID userId) {
     userService.delete(userId);
-    log.debug("사용자 삭제 완료. userId : {}", userId);
+    log.debug("사용자 삭제 요청 처리 완료. userId : {}", userId);
     return ResponseEntity
         .status(HttpStatus.NO_CONTENT)
         .build();
