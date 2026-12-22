@@ -84,6 +84,9 @@ public class BasicUserService implements UserService {
               .stream()
               .map(userMapper::toDto)
               .toList();
+
+      log.debug("사용자 목록 조회 완료. count={}", users.size());
+      return users;
   }
 
   @Transactional

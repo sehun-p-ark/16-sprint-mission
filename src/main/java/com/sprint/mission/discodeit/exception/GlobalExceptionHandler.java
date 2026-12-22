@@ -6,12 +6,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
   @ExceptionHandler(IllegalArgumentException.class)
   public ResponseEntity<String> handleException(IllegalArgumentException e) {
-    e.printStackTrace();
+    log.debug("잘못된 요청으로 처리 실패");
     return ResponseEntity
         .status(HttpStatus.BAD_REQUEST)
         .body(e.getMessage());
@@ -19,7 +22,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(NoSuchElementException.class)
   public ResponseEntity<String> handleException(NoSuchElementException e) {
-    e.printStackTrace();
+      log.debug("요청한 리소스를 찾을 수 없음");
     return ResponseEntity
         .status(HttpStatus.NOT_FOUND)
         .body(e.getMessage());
@@ -27,7 +30,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<String> handleException(Exception e) {
-    e.printStackTrace();
+    log.debug("요청 처리 중 예상치 못한 오류 발생", e);
     return ResponseEntity
         .status(HttpStatus.INTERNAL_SERVER_ERROR)
         .body(e.getMessage());
