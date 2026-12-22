@@ -19,11 +19,14 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@RequiredArgsConstructor
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class BasicUserService implements UserService {
 
   private final UserRepository userRepository;
@@ -77,10 +80,10 @@ public class BasicUserService implements UserService {
 
   @Override
   public List<UserDto> findAll() {
-    return userRepository.findAllWithProfileAndStatus()
-        .stream()
-        .map(userMapper::toDto)
-        .toList();
+      List<UserDto> users = userRepository.findAllWithProfileAndStatus()
+              .stream()
+              .map(userMapper::toDto)
+              .toList();
   }
 
   @Transactional
