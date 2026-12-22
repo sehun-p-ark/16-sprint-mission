@@ -11,23 +11,24 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
+@Service
 public class BasicAuthService implements AuthService {
 
   private final UserRepository userRepository;
   private final UserMapper userMapper;
 
+  @Transactional(readOnly = true)
   @Override
-  public UserDto login(LoginRequest request) {
-    String username = request.username();
+  public UserDto login(LoginRequest loginRequest) {
+    String username = loginRequest.username();
+    String password = loginRequest.password();
 
     User user = userRepository.findByUsername(username)
-            .orElseThrow(() -> new NoSuchElementException(
-                    "User with username " + username + " not found"));
+        .orElseThrow(
+            () -> new NoSuchElementException("User with username " + username + " not found"));
 
-    if (!user.getPassword().equals(request.password())) {
+    if (!user.getPassword().equals(password)) {
       throw new IllegalArgumentException("Wrong password");
     }
 
