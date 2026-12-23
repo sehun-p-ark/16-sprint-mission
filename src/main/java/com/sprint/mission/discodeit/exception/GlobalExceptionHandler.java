@@ -34,6 +34,6 @@ public class GlobalExceptionHandler {
         log.error("요청 처리 중 예상치 못한 오류 발생", e);
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(e.getMessage());
+                .body("서버 내부 오류가 발생했습니다.");
     }
 }
