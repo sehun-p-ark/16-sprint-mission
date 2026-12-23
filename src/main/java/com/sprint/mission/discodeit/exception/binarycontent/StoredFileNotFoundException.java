@@ -8,6 +8,6 @@ import java.util.UUID;
 public final class StoredFileNotFoundException extends BinaryContentException {
 
     public StoredFileNotFoundException (UUID binaryContentId) {
-        super(ErrorCode.STORED_FILE_NOT_FOUND, Map.of("filedId", binaryContentId));
+        super(ErrorCode.STORED_FILE_NOT_FOUND, Map.of("fileId", binaryContentId));
     }
 }

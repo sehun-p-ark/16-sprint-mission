@@ -1,6 +1,9 @@
 package com.sprint.mission.discodeit.storage.local;
 
 import com.sprint.mission.discodeit.dto.data.BinaryContentDto;
+import com.sprint.mission.discodeit.exception.binarycontent.BinaryContentAlreadyExistsException;
+import com.sprint.mission.discodeit.exception.binarycontent.BinaryContentIOException;
+import com.sprint.mission.discodeit.exception.binarycontent.StoredFileNotFoundException;
 import com.sprint.mission.discodeit.storage.BinaryContentStorage;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -42,7 +45,7 @@ public class LocalBinaryContentStorage implements BinaryContentStorage {
             try {
                 Files.createDirectories(root);
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                throw new BinaryContentIOException(e);
             }
         }
     }
@@ -50,12 +53,12 @@ public class LocalBinaryContentStorage implements BinaryContentStorage {
     public UUID put(UUID binaryContentId, byte[] bytes) {
         Path filePath = resolvePath(binaryContentId);
         if (Files.exists(filePath)) {
-            throw new IllegalArgumentException("File with key " + binaryContentId + " already exists");
+            throw new BinaryContentAlreadyExistsException(binaryContentId);
         }
         try (OutputStream outputStream = Files.newOutputStream(filePath)) {
             outputStream.write(bytes);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new BinaryContentIOException(e);
         }
         log.info("업로드 파일 저장 완료. fileId={}, sizeBytes={}", binaryContentId, bytes.length);
         return binaryContentId;
@@ -65,12 +68,12 @@ public class LocalBinaryContentStorage implements BinaryContentStorage {
         Path filePath = resolvePath(binaryContentId);
         if (Files.notExists(filePath)) {
             log.warn("저장소에서 파일을 찾을 수 없음. fileId={}", binaryContentId);
-            throw new NoSuchElementException("File with key " + binaryContentId + " does not exist");
+            throw new StoredFileNotFoundException(binaryContentId);
         }
         try {
             return Files.newInputStream(filePath);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new BinaryContentIOException(e);
         }
     }
 
