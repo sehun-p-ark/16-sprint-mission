@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.exception.Channel;
+package com.sprint.mission.discodeit.exception.channel;
 
 import com.sprint.mission.discodeit.exception.ErrorCode;
 
@@ -7,6 +7,6 @@ import java.util.UUID;
 
 public final class ChannelNotFoundException extends ChannelException {
     public ChannelNotFoundException(UUID channelId) {
-        super(ErrorCode.CHANNEL_NOT_FOUND, Map.of("ChannelId", channelId));
+        super(ErrorCode.CHANNEL_NOT_FOUND, Map.of("channelId", channelId));
     }
 }

@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.exception.Channel;
+package com.sprint.mission.discodeit.exception.channel;
 
 import com.sprint.mission.discodeit.exception.DiscodeitException;
 import com.sprint.mission.discodeit.exception.ErrorCode;
