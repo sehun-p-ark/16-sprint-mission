@@ -55,7 +55,7 @@ public class ChannelController implements ChannelApi {
 
   @PatchMapping(path = "{channelId}")
   public ResponseEntity<ChannelDto> update(@PathVariable("channelId") UUID channelId,
-                                           @RequestBody PublicChannelUpdateRequest request) {
+                                           @Valid @RequestBody PublicChannelUpdateRequest request) {
     ChannelDto updatedChannel = channelService.update(channelId, request);
     log.debug("채널 수정 요청 처리 완료. channelId={}", channelId);
     return ResponseEntity
