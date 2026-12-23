@@ -4,18 +4,44 @@ import com.sprint.mission.discodeit.dto.response.ErrorResponse;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    // @Valid Dto 검증 시 예외처리
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidationException(
+            MethodArgumentNotValidException e
+    ) {
+        // 검증에 실패한 필드마다 "필드 이름 + 안내 문구" 맵 생성
+        List<Map<String, String>> fieldErrors = e.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> Map.of(
+                        "field", error.getField(),
+                        "message", Objects.toString(
+                                error.getDefaultMessage(), "입력값을 확인해 주세요.")
+                ))
+                .toList();
+
+        // 비밀번호 같은 입력값은 남으면 안되서 필드 오류 개수만 기록
+        log.debug("요청 DTO 검증 실패. fieldErrorCount={}", fieldErrors.size());
+
+        // HTTP 400 반환, 필드별 오류 목록은 details.fieldErrors
+        return buildResponse(ErrorCode.INVALID_REQUEST, e, Instant.now(), Map.of("fieldErrors", fieldErrors));
+    }
 
     @ExceptionHandler(DiscodeitException.class)
     public ResponseEntity<ErrorResponse> handleDiscodeitException(DiscodeitException e) {
